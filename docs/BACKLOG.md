@@ -1,19 +1,7 @@
 # PhotoPoster Backlog
 
-The whole project, broken into tickets the way you'd find them on a work board. Each ticket is small enough to finish in one or two evenings and ends with something you can run or test.
+### Command Line and Visual Studio
 
-## How to work this backlog
-
-1. **Go roughly in order.** Ticket IDs follow the build order, and each ticket lists what it depends on. Epics 1 to 4 have no external accounts in the way, so you can code them while the Meta setup (PP-501) settles.
-2. **One ticket, one branch, one PR**, even working solo. Name branches like `feature/PP-101-folder-scanner` and put the ticket ID in commit messages. That gives you a portfolio-quality history.
-3. **Optional:** copy the tickets into GitHub Issues or Azure Boards with a Projects board (To do / Doing / Done). Dragging cards is motivating.
-4. **Check off acceptance criteria** here as you go, or close the issue.
-
-### Visual Studio or command line
-
-Tickets give the command-line version because it's short to write down and it's what CI runs. Nearly all of it can be done with clicks in Visual Studio 2026 instead. Tickets that need something extra have an **In Visual Studio** note. This table covers the steps that come up again and again:
-
-| Command line | In Visual Studio |
 |---|---|
 | `dotnet build` | **Build → Build Solution** (`Ctrl+Shift+B`) |
 | `dotnet test` | **Test → Run All Tests** (`Ctrl+R, A`). Results show in **Test Explorer** (`Ctrl+E, T`). |
@@ -27,37 +15,19 @@ Tickets give the command-line version because it's short to write down and it's 
 | Open a PR | After pushing a branch, Git Changes shows a **Create a Pull Request** link. **Git → GitHub → New Pull Request** opens the PR form in VS. The github.com page works too. |
 | Edit `.csproj` | Double-click the project in Solution Explorer |
 
-### Definition of Done (applies to every ticket)
-
-- [ ] Builds with no new warnings
-- [ ] Tests added for any logic (I/O and HTTP wrappers can be thinner)
-- [ ] `dotnet test` (or **Test Explorer → Run All**) passes locally and in CI (once PP-003 is done)
-- [ ] No secrets committed
-- [ ] The matching `TODO(PP-xxx)` comments are resolved or removed
-- [ ] Merged to `main` through a PR
-
-### Ticket types and points
-
-- **Story:** delivers behaviour you can observe.
-- **Task:** setup or plumbing.
-- **Spike:** research with a time box. The output is a decision written down (in the ticket or a `docs/decisions/` note), not code.
-- **Points** are relative size on a 1, 2, 3, 5, 8 scale. For you, 1 point is roughly one focused evening hour. Anything at 8 should probably be split.
-
----
-
 ## Roadmap at a glance
 
-| Epic | Goal | Checkpoint you can demo |
-|---|---|---|
-| E0 Setup | Repo, CI and secrets in good shape | Green CI badge on GitHub |
-| E1 Photo discovery | Find photos on disk | Log lists the photos in your folder |
-| E2 Persistence | Remember what exists and what's posted | SQLite DB fills up and "next photo" picks correctly |
-| E3 Captioning | LLM writes the caption and hashtags | `--dry-run` prints a caption for a real photo |
-| E4 Scheduling | Runs at the configured times | Worker produces Draft posts on schedule |
-| E5 Instagram | Actually publishes | A post appears on your **test** account |
-| E6 Approval | Human in the loop | Approve drafts in a browser before they post |
-| E7 Go live | Reliable and unattended | Running on your real account as a service |
-| E8 Stretch | More platforms and smarts | (pick and choose) |
+| Epic               | Goal                                   | Checkpoint |
+|---                 |---                                     |---|
+| E0 Setup           | Repo, CI and secrets in good shape     | Green CI badge on GitHub |
+| E1 Photo discovery | Find photos on disk                    | Log lists the photos in your folder |
+| E2 Persistence     | Remember what exists and what's posted | SQLite DB fills up and "next photo" picks correctly |
+| E3 Captioning      | LLM writes the caption and hashtags    | `--dry-run` prints a caption for a real photo |
+| E4 Scheduling      | Runs at the configured times           | Worker produces Draft posts on schedule |
+| E5 Instagram       | Actually publishes                     | A post appears on your **test** account |
+| E6 Approval        | Human in the loop                      | Approve drafts in a browser before they post |
+| E7 Go live         | Reliable and unattended                | Running on your real account as a service |
+| E8 Stretch         | More platforms and smarts              | (pick and choose) |
 
 Suggested sprints, about a week each at a few evenings per week:
 
@@ -79,17 +49,10 @@ Suggested sprints, about a week each at a few evenings per week:
 Get the skeleton under version control and onto GitHub.
 
 **Acceptance criteria**
-- [ ] `dotnet build`, `dotnet test` and `dotnet run --project src/PhotoPoster` all work on your machine
-- [ ] Initial commit on `main`, pushed to a new GitHub repo (private is fine to start)
-- [ ] Branch protection on `main` requires a PR (Settings → Branches)
-- [ ] `RootFolder` in `appsettings.Development.json` points at a real test folder containing 5–10 photos
-
-**Notes:** Make the test folder a *copy* of some photos, not your real library. You'll be pointing buggy code at it.
-
-**In Visual Studio:**
-- Build, test and run: see the table at the top.
-- Push to a new GitHub repo: click **Push** in Git Changes (or **Git → Push**). If the repo has no remote yet, VS opens a **Create a Git repository** dialog. Choose **GitHub**, sign in, set the name, tick **Private**, then **Create and Push**. If a remote already exists, Push just pushes.
-- Branch protection is only on github.com (repo **Settings → Branches**, or **Rules → Rulesets** on newer repos).
+- [x] `dotnet build`, `dotnet test` and `dotnet run --project src/PhotoPoster` all work on your machine
+- [x] Initial commit on `main`, pushed to a new GitHub repo (private is fine to start)
+- [x] Branch protection on `main` requires a PR (Settings → Branches)
+- [x] `RootFolder` in `appsettings.Development.json` points at a real test folder containing 5–10 photos
 
 ### PP-002 · Configure user-secrets
 **Type:** Task · **Points:** 1 · **Depends on:** PP-001
