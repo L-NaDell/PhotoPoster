@@ -1,5 +1,7 @@
 # PhotoPoster
 
+[![CI](https://github.com/L-NaDell/PhotoPoster/actions/workflows/ci.yml/badge.svg)](https://github.com/L-NaDell/PhotoPoster/actions/workflows/ci.yml)
+
 A .NET Worker Service that picks photos from a local folder, writes a caption and hashtags with an LLM vision model, and posts them to social media on a schedule.
 
 Tickets in [docs/BACKLOG.md](docs/BACKLOG.md).
