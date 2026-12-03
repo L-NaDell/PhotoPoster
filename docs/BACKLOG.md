@@ -51,15 +51,8 @@ Get the skeleton under version control and onto GitHub.
 **Acceptance criteria**
 - [x] `dotnet build`, `dotnet test` and `dotnet run --project src/PhotoPoster` all work on your machine
 - [x] Initial commit on `main`, pushed to a new GitHub repo (private is fine to start)
-- [ ] Branch protection on `main` requires a PR (Settings → Branches)
+- [x] Branch protection on `main` requires a PR (Settings → Branches)
 - [x] `RootFolder` in `appsettings.Development.json` points at a real test folder containing 5–10 photos
-
-**Notes:** Make the test folder a *copy* of some photos, not your real library. You'll be pointing buggy code at it.
-
-**In Visual Studio:**
-- Build, test and run: see the table at the top.
-- Push to a new GitHub repo: click **Push** in Git Changes (or **Git → Push**). If the repo has no remote yet, VS opens a **Create a Git repository** dialog. Choose **GitHub**, sign in, set the name, tick **Private**, then **Create and Push**. If a remote already exists, Push just pushes.
-- Branch protection is only on github.com (repo **Settings → Branches**, or **Rules → Rulesets** on newer repos).
 
 ### PP-002 · Configure user-secrets
 **Type:** Task · **Points:** 1 · **Depends on:** PP-001

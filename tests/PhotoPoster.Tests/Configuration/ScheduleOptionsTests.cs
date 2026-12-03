@@ -3,7 +3,6 @@ using PhotoPoster.Configuration;
 
 namespace PhotoPoster.Tests.Configuration;
 
-// Example tests to copy the shape of. They check the same DataAnnotations
 // rules that ValidateDataAnnotations() enforces at startup.
 public class ScheduleOptionsTests
 {
