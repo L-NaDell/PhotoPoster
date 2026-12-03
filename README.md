@@ -1,6 +1,6 @@
 # PhotoPoster
 
-A .NET Worker Service that picks photos from a local folder, writes a caption and hashtags with an LLM vision model, and posts them to social media on a schedule. Instagram comes first. Bluesky, Tumblr and Reddit are stretch goals.
+A .NET Worker Service that picks photos from a local folder, writes a caption and hashtags with an LLM vision model, and posts them to social media on a schedule.
 
 > **Status:** starter skeleton. The host, configuration, models and interfaces are in place. Nothing is implemented yet. The work is broken into tickets in [docs/BACKLOG.md](docs/BACKLOG.md).
 
