@@ -1,19 +1,20 @@
 # PhotoPoster Backlog
 
-### Command Line and Visual Studio
+## Command Line and Visual Studio
 
-|---|---|
-| `dotnet build` | **Build → Build Solution** (`Ctrl+Shift+B`) |
-| `dotnet test` | **Test → Run All Tests** (`Ctrl+R, A`). Results show in **Test Explorer** (`Ctrl+E, T`). |
-| `dotnet run --project src/PhotoPoster` | Make sure **PhotoPoster** is the startup project (right-click it → **Set as Startup Project**), then **F5** (debug) or **Ctrl+F5** (no debugger). Both use the `PhotoPoster` profile in `Properties/launchSettings.json`, which sets `DOTNET_ENVIRONMENT=Development`. |
-| `dotnet run -- <args>` | Add a launch profile with `commandLineArgs` (see PP-306) and pick it from the dropdown next to the green ▶ button |
-| `dotnet add package X` | Right-click the project → **Manage NuGet Packages… → Browse**, search, **Install** |
+| Command Line                            | Visual Studio |
+|---                                      |---|
+| `dotnet build`                          | **Build → Build Solution** (`Ctrl+Shift+B`) |
+| `dotnet test`                           | **Test → Run All Tests** (`Ctrl+R, A`). Results show in **Test Explorer** (`Ctrl+E, T`). |
+| `dotnet run --project src/PhotoPoster`  | Make sure **PhotoPoster** is the startup project (right-click it → **Set as Startup Project**), then **F5** (debug) or **Ctrl+F5** (no debugger). Both use the `PhotoPoster` profile in `Properties/launchSettings.json`, which sets `DOTNET_ENVIRONMENT=Development`. |
+| `dotnet run -- <args>`                  | Add a launch profile with `commandLineArgs` (see PP-306) and pick it from the dropdown next to the green ▶ button |
+| `dotnet add package X`                  | Right-click the project → **Manage NuGet Packages… → Browse**, search, **Install** |
 | `dotnet user-secrets set "A:B" "value"` | Right-click the **PhotoPoster** project → **Manage User Secrets**. This opens `secrets.json`. Add `{ "A": { "B": "value" } }` (nested) or `{ "A:B": "value" }` (flat). Both work. |
-| `git checkout -b feature/PP-101-...` | **Git → New Branch…**, or click the branch name in the bottom-right status bar → **New Branch** |
+| `git checkout -b feature/PP-101-...`    | **Git → New Branch…**, or click the branch name in the bottom-right status bar → **New Branch** |
 | `git status` / `git add` / `git commit` | **View → Git Changes** (`Ctrl+0, Ctrl+G`). Changed files are listed, then type a message and **Commit All** (or stage single files with **+**). |
-| `git push` | **Push** (↑ arrow) in Git Changes, or **Git → Push** |
-| Open a PR | After pushing a branch, Git Changes shows a **Create a Pull Request** link. **Git → GitHub → New Pull Request** opens the PR form in VS. The github.com page works too. |
-| Edit `.csproj` | Double-click the project in Solution Explorer |
+| `git push`                              | **Push** (↑ arrow) in Git Changes, or **Git → Push** |
+| Open a PR                               | After pushing a branch, Git Changes shows a **Create a Pull Request** link. **Git → GitHub → New Pull Request** opens the PR form in VS. The github.com page works too. |
+| Edit `.csproj`                          | Double-click the project in Solution Explorer |
 
 ## Roadmap at a glance
 
@@ -58,19 +59,13 @@ Get the skeleton under version control and onto GitHub.
 **Type:** Task · **Points:** 1 · **Depends on:** PP-001
 
 **Acceptance criteria**
-- [ ] Set a dummy `Caption:ApiKey` with `dotnet user-secrets set`
-- [ ] Temporarily log `CaptionOptions.ApiKey.Length` at startup to prove it's read, then remove the log line
-- [ ] Confirm `git status` shows nothing secret
+- [x] Set a dummy `Caption:ApiKey` with `dotnet user-secrets set`
+- [x] Temporarily log `CaptionOptions.ApiKey.Length` at startup to prove it's read, then remove the log line
+- [x] Confirm `git status` shows nothing secret
 
-**In Visual Studio:** right-click the **PhotoPoster** project → **Manage User Secrets**. Put this in the `secrets.json` that opens and save:
-```json
-{
-  "Caption": { "ApiKey": "dummy-key-123" }
-}
-```
-Run with F5 to see the length logged. Then open **Git Changes** and check that nothing new is listed (the file is under `%APPDATA%\Microsoft\UserSecrets\`, outside the repo).
-
-**Learn:** the configuration provider order (appsettings → appsettings.{Env} → user-secrets → environment variables → command line). Later sources override earlier ones.
+**Learn:** the configuration provider order 
+(appsettings → appsettings.{Env} → user-secrets → environment variables → command line). 
+Later sources override earlier ones.
 
 ### PP-003 · CI pipeline: build and test on every PR
 **Type:** Task · **Points:** 2 · **Depends on:** PP-001
